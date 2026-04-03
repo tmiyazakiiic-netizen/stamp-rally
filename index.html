@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOKYO Italian Experience</title>
+
+<style>
+body {
+  font-family: sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: #f7f3ea;
+}
+
+.title {
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.container {
+  max-width: 500px;
+  margin: 0 auto;
+  background: #fffdf8;
+  border-radius: 12px;
+  padding: 10px 16px;
+  border: 1px solid #ddd3c4;
+}
+
+.item {
+  position: relative;
+  padding: 16px 12px;
+  border-bottom: 1px solid #e5ddd0;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+/* スタンプ風 */
+.stamp {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  color: #c62828;
+  border: 2px solid #c62828;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  transform: rotate(-15deg);
+  background: rgba(255,255,255,0.8);
+}
+
+.active .stamp {
+  display: flex;
+}
+
+/* 完成演出 */
+.complete {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 18px;
+  color: #c62828;
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="title">TOKYO Italian Experience</div>
+
+<div class="container">
+
+<div class="item" onclick="toggle(this)">① ご来店ありがとう<div class="stamp">OK</div></div>
+<div class="item" onclick="toggle(this)">② 前菜を楽しむ<div class="stamp">OK</div></div>
+<div class="item" onclick="toggle(this)">③ ピザをシェア<div class="stamp">OK</div></div>
+<div class="item" onclick="toggle(this)">④ 生ハムを味わう<div class="stamp">OK</div></div>
+<div class="item" onclick="toggle(this)">⑤ おすすめを聞く<div class="stamp">OK</div></div>
+
+<div class="item" onclick="toggle(this)">⑥ ドリンクを楽しむ<div class="stamp">OK</div></div>
+<div class="item" onclick="toggle(this)">⑦ もう一品追加<div class="stamp">OK</div></div>
+<div class="item" onclick="toggle(this)">⑧ 会話を楽しむ<div class="stamp">OK</div></div>
+<div class="item" onclick="toggle(this)">⑨ 今日の一番を決める<div class="stamp">OK</div></div>
+<div class="item" onclick="toggle(this)">⑩ また来たいと思えたら<div class="stamp">OK</div></div>
+
+</div>
+
+<div class="complete" id="completeMsg">
+🎉 コンプリート！特典GET 🎉
+</div>
+
+<script>
+function toggle(el) {
+  el.classList.toggle("active");
+
+  let items = document.querySelectorAll(".item");
+  let active = document.querySelectorAll(".item.active");
+
+  if (active.length === items.length) {
+    document.getElementById("completeMsg").style.display = "block";
+  } else {
+    document.getElementById("completeMsg").style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>
